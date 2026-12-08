@@ -22,6 +22,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
   String? _errorMessage;
 
   Timer? _refreshTimer;
+  bool _isFetchingOrders = false;
 
   @override
   void initState() {
@@ -29,7 +30,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
     _loadOrders();
 
     _refreshTimer = Timer.periodic(
-      const Duration(seconds: 15),
+      const Duration(seconds: 5),
       (_) => _loadOrders(silent: true),
     );
   }
@@ -41,7 +42,9 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
   }
 
   Future<void> _loadOrders({bool silent = false}) async {
-    if (!mounted) return;
+    if (!mounted || _isFetchingOrders) return;
+
+    _isFetchingOrders = true;
 
     if (!silent) {
       setState(() {
@@ -94,11 +97,13 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             .toString()
             .replaceFirst('Exception: ', '');
       });
+    } finally {
+      _isFetchingOrders = false;
     }
   }
 
   Future<void> _refreshOrders() async {
-    if (_isRefreshing) return;
+    if (_isRefreshing || _isFetchingOrders) return;
 
     setState(() => _isRefreshing = true);
     await _loadOrders(silent: true);

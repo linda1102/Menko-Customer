@@ -6,7 +6,7 @@ import 'package:http/http.dart' as http;
 
 class ApiService {
   static const String baseUrl =
-      'https://9r97rlhs-5000.asse.devtunnels.ms/api/v1';
+      'https://menko-backend-5l1iwar7g-lindas-projects-e8023284.vercel.app/api/v1';
 
   static Map<String, dynamic> _handleResponse(
     http.Response response,
