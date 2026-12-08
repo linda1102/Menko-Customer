@@ -147,7 +147,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                           physics:
                               const AlwaysScrollableScrollPhysics(),
                           padding: const EdgeInsets.fromLTRB(
-                            20, 18, 20, 110,
+                            20, 18, 20, 20,
                           ),
                           child: Column(
                             crossAxisAlignment:
@@ -169,7 +169,6 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                         ),
                       ),
           ),
-
           Positioned(
             left: 20,
             right: 20,
@@ -196,14 +195,24 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
         Container(
           width: 48,
           height: 48,
+          padding: const EdgeInsets.all(4),
           decoration: BoxDecoration(
-            color: AppColors.accent,
+            color: Colors.white,
             borderRadius: BorderRadius.circular(15),
           ),
-          child: const Icon(
-            Icons.ramen_dining_rounded,
-            color: AppColors.primary,
-            size: 27,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(11),
+            child: Image.asset(
+              'assets/images/logo.png',
+              fit: BoxFit.contain,
+              errorBuilder: (context, error, stackTrace) {
+                return const Icon(
+                  Icons.ramen_dining_rounded,
+                  color: AppColors.primary,
+                  size: 27,
+                );
+              },
+            ),
           ),
         ),
         const SizedBox(width: 12),
@@ -265,80 +274,43 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     );
   }
 
-  // WELCOME BANNER
+  // PROMO BANNER
   Widget _buildBanner() {
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.all(21),
-      decoration: BoxDecoration(
-        color: AppColors.backgroundSoft,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.border),
-      ),
-      child: Row(
-        children: [
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 5,
-                  ),
-                  decoration: BoxDecoration(
-                    color: AppColors.accent,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                  child: Text(
-                    'WELCOME TO MENKO',
-                    style: GoogleFonts.poppins(
-                      color: AppColors.primary,
-                      fontSize: 9,
-                      fontWeight: FontWeight.w700,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                Text(
-                  'Selamat Datang!',
-                  style: GoogleFonts.poppins(
-                    color: AppColors.textPrimary,
-                    fontSize: 19,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 5),
-                Text(
-                  'Nikmati hidangan favoritmu di MENKO Noodle House.',
-                  style: GoogleFonts.poppins(
-                    color: AppColors.textSecondary,
-                    fontSize: 11,
-                    height: 1.6,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            width: 76,
-            height: 76,
-            decoration: BoxDecoration(
-              color: AppColors.accent,
-              borderRadius: BorderRadius.circular(22),
-            ),
+  return Container(
+    width: double.infinity,
+    height: 155,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(20),
+      boxShadow: [
+        BoxShadow(
+          color: Colors.black.withOpacity(0.06),
+          blurRadius: 12,
+          offset: const Offset(0, 4),
+        ),
+      ],
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: Image.asset(
+        'assets/images/benner.png',
+        width: double.infinity,
+        height: 155,
+        fit: BoxFit.fill,
+        errorBuilder: (context, error, stackTrace) {
+          return Container(
+            color: AppColors.backgroundSoft,
+            alignment: Alignment.center,
             child: const Icon(
-              Icons.ramen_dining_rounded,
-              color: AppColors.primary,
-              size: 48,
+              Icons.image_not_supported_outlined,
+              color: AppColors.textSecondary,
+              size: 35,
             ),
-          ),
-        ],
+          );
+        },
       ),
-    );
-  }
+    ),
+  );
+}
 
   // SEARCH
   Widget _buildSearch() {
