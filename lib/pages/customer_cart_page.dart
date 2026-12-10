@@ -64,6 +64,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // HEADER
   Widget _buildHeader() {
     return Padding(
       padding: const EdgeInsets.fromLTRB(20, 22, 20, 18),
@@ -71,7 +72,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
         children: [
           Expanded(
             child: Text(
-              'Keranjang',
+              'My Cart',
               style: GoogleFonts.poppins(
                 color: AppColors.textPrimary,
                 fontSize: 23,
@@ -96,6 +97,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // EMPTY CART
   Widget _buildEmptyCart() {
     return Center(
       child: Padding(
@@ -118,7 +120,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
             ),
             const SizedBox(height: 20),
             Text(
-              'Keranjang Masih Kosong',
+              'Your Cart Is Empty',
               style: GoogleFonts.poppins(
                 color: AppColors.textPrimary,
                 fontSize: 15,
@@ -127,7 +129,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
             ),
             const SizedBox(height: 7),
             Text(
-              'Yuk, pilih menu favoritmu terlebih dahulu.',
+              'Explore our menu and add your favorite items.',
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 color: AppColors.textSecondary,
@@ -140,6 +142,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // CART CONTENT
   Widget _buildCartContent(CartService cart) {
     return Column(
       children: [
@@ -151,7 +154,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    'Pesanan Kamu',
+                    'Your Order',
                     style: GoogleFonts.poppins(
                       color: AppColors.textPrimary,
                       fontSize: 14,
@@ -159,7 +162,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
                     ),
                   ),
                   Text(
-                    '${cart.totalItems} item',
+                    '${cart.totalItems} items',
                     style: GoogleFonts.poppins(
                       color: AppColors.textSecondary,
                       fontSize: 11,
@@ -177,6 +180,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // CART ITEM
   Widget _buildCartItem(Map<String, dynamic> item) {
     final productId =
         int.tryParse(item['id']?.toString() ?? '') ?? 0;
@@ -234,7 +238,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item['name']?.toString() ?? 'Menu',
+                  item['name']?.toString() ?? 'Menu Item',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
@@ -247,7 +251,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
                 if (variant.isNotEmpty) ...[
                   const SizedBox(height: 3),
                   Text(
-                    'Varian: ${variant == 'cold' ? 'Dingin' : variant == 'hot' ? 'Panas' : variant}',
+                    'Variant: ${variant == 'cold' ? 'Cold' : variant == 'hot' ? 'Hot' : variant}',
                     style: GoogleFonts.poppins(
                       color: AppColors.textSecondary,
                       fontSize: 10,
@@ -350,6 +354,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // QUANTITY BUTTON
   Widget _quantityButton({
     required IconData icon,
     required VoidCallback onTap,
@@ -374,6 +379,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // DELETE DIALOG
   void _showDeleteDialog(int productId) {
     showDialog(
       context: context,
@@ -384,7 +390,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
             borderRadius: BorderRadius.circular(16),
           ),
           title: Text(
-            'Hapus Menu?',
+            'Remove Item?',
             style: GoogleFonts.poppins(
               fontSize: 15,
               fontWeight: FontWeight.w700,
@@ -392,7 +398,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
             ),
           ),
           content: Text(
-            'Menu ini akan dihapus dari keranjang.',
+            'This item will be removed from your cart.',
             style: GoogleFonts.poppins(
               fontSize: 11,
               color: AppColors.textSecondary,
@@ -404,7 +410,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
                 Navigator.pop(dialogContext);
               },
               child: Text(
-                'Batal',
+                'Cancel',
                 style: GoogleFonts.poppins(
                   color: AppColors.textSecondary,
                   fontSize: 11,
@@ -417,7 +423,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
                 Navigator.pop(dialogContext);
               },
               child: Text(
-                'Hapus',
+                'Remove',
                 style: GoogleFonts.poppins(
                   color: AppColors.error,
                   fontSize: 11,
@@ -431,6 +437,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
     );
   }
 
+  // ORDER SUMMARY
   Widget _buildSummary(CartService cart) {
     return Container(
       padding: const EdgeInsets.fromLTRB(20, 17, 20, 20),
@@ -453,7 +460,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                'Total Pesanan',
+                'Total Amount',
                 style: GoogleFonts.poppins(
                   color: AppColors.textSecondary,
                   fontSize: 12,
@@ -484,7 +491,7 @@ class _CustomerCartPageState extends State<CustomerCartPage> {
                 ),
               ),
               child: Text(
-                'Lanjutkan Pesanan',
+                'Proceed to Checkout',
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
