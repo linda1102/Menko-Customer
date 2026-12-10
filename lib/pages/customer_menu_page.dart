@@ -143,7 +143,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
                           _buildHeader(),
                           const SizedBox(height: 8),
                           Text(
-                            'Temukan menu favoritmu di sini.',
+                            'Find your favorite dishes here.',
                             style: GoogleFonts.poppins(
                               color: AppColors.textSecondary,
                               fontSize: 11,
@@ -228,7 +228,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
         color: AppColors.textPrimary,
       ),
       decoration: InputDecoration(
-        hintText: 'Cari menu favoritmu...',
+        hintText: 'Search your favorite menu...',
         hintStyle: GoogleFonts.poppins(
           color: AppColors.textSecondary,
           fontSize: 12,
@@ -277,7 +277,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Kategori',
+          'Categories',
           style: GoogleFonts.poppins(
             fontSize: 15,
             fontWeight: FontWeight.w700,
@@ -290,7 +290,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
           child: ListView(
             scrollDirection: Axis.horizontal,
             children: [
-              _categoryItem('Semua', null),
+              _categoryItem('All', null),
               ..._categories.map((category) {
                 return _categoryItem(
                   category['name'].toString(),
@@ -348,7 +348,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Semua Menu',
+          'All Menu Items',
           style: GoogleFonts.poppins(
             color: AppColors.textPrimary,
             fontSize: 16,
@@ -356,7 +356,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
           ),
         ),
         Text(
-          '${_filteredProducts.length} menu',
+          '${_filteredProducts.length} items',
           style: GoogleFonts.poppins(
             color: AppColors.textSecondary,
             fontSize: 10,
@@ -380,7 +380,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
               ),
               const SizedBox(height: 10),
               Text(
-                'Menu tidak ditemukan',
+                'No menu items found',
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
@@ -388,7 +388,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
                 ),
               ),
               Text(
-                'Coba cari menu lainnya.',
+                'Try searching for another menu item.',
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   color: AppColors.textSecondary,
@@ -524,7 +524,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
             ),
             const SizedBox(height: 12),
             Text(
-              'Gagal mengambil data menu',
+              'Failed to Load Menu',
               style: GoogleFonts.poppins(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
@@ -532,7 +532,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
             ),
             const SizedBox(height: 8),
             Text(
-              _errorMessage ?? 'Terjadi kesalahan',
+              _errorMessage ?? 'Something went wrong.',
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 10,
@@ -546,7 +546,7 @@ class _CustomerMenuPageState extends State<CustomerMenuPage> {
                 backgroundColor: AppColors.primary,
                 foregroundColor: Colors.white,
               ),
-              child: const Text('Coba Lagi'),
+              child: const Text('Try Again'),
             ),
           ],
         ),

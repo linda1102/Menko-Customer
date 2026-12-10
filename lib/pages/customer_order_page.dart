@@ -1,3 +1,4 @@
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -75,7 +76,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             );
           }
         } catch (_) {
-          // Pesanan lain tetap ditampilkan jika satu kode gagal diambil.
+          // Keep other orders visible if one order fails to load.
         }
       }
 
@@ -130,32 +131,32 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
     switch (status.toLowerCase()) {
       case 'pending':
         if (paymentStatus == 'paid') {
-          return 'Menunggu Konfirmasi';
+          return 'Awaiting Confirmation';
         }
 
         if (paymentMethod == 'cash') {
-          return 'Menunggu Pembayaran Tunai';
+          return 'Awaiting Cash Payment';
         }
 
-        return 'Menunggu Pembayaran';
+        return 'Awaiting Payment';
 
       case 'confirmed':
-        return 'Pesanan Dikonfirmasi';
+        return 'Order Confirmed';
 
       case 'preparing':
-        return 'Sedang Disiapkan';
+        return 'Preparing';
 
       case 'ready':
-        return 'Siap Diambil';
+        return 'Ready for Pickup';
 
       case 'completed':
-        return 'Selesai';
+        return 'Completed';
 
       case 'cancelled':
-        return 'Dibatalkan';
+        return 'Cancelled';
 
       default:
-        return 'Status Tidak Diketahui';
+        return 'Unknown Status';
     }
   }
 
@@ -165,13 +166,13 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
   ) {
     switch (paymentStatus.toLowerCase()) {
       case 'paid':
-        return 'Pembayaran Berhasil';
+        return 'Payment Successful';
       case 'failed':
-        return 'Pembayaran Gagal';
+        return 'Payment Failed';
       default:
         return paymentMethod == 'cash'
-            ? 'Belum Dibayar - Tunai'
-            : 'Menunggu Pembayaran';
+            ? 'Unpaid - Cash'
+            : 'Awaiting Payment';
     }
   }
 
@@ -239,7 +240,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                'Pesanan ini telah dibatalkan.',
+                'This order has been cancelled.',
                 style: GoogleFonts.poppins(
                   fontSize: 11,
                   color: AppColors.error,
@@ -255,11 +256,11 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
     final currentStep = _statusStep(status);
 
     const steps = [
-      'Menunggu',
-      'Dikonfirmasi',
-      'Disiapkan',
-      'Siap Diambil',
-      'Selesai',
+      'Pending',
+      'Confirmed',
+      'Preparing',
+      'Ready for Pickup',
+      'Completed',
     ];
 
     return Column(
@@ -312,7 +313,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
               ),
               if (isCurrent)
                 Text(
-                  'Saat ini',
+                  'Current',
                   style: GoogleFonts.poppins(
                     fontSize: 9,
                     fontWeight: FontWeight.w600,
@@ -370,7 +371,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item['productName']?.toString() ?? 'Menu',
+                  item['productName']?.toString() ?? 'Menu Item',
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -387,7 +388,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
                 ),
                 if (variant.isNotEmpty)
                   Text(
-                    'Varian: ${variant == 'cold' ? 'Dingin' : variant == 'hot' ? 'Panas' : variant}',
+                    'Variant: ${variant == 'cold' ? 'Cold' : variant == 'hot' ? 'Hot' : variant}',
                     style: GoogleFonts.poppins(
                       fontSize: 9,
                       color: AppColors.textSecondary,
@@ -395,7 +396,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
                   ),
                 if (note.isNotEmpty)
                   Text(
-                    'Catatan: $note',
+                    'Note: $note',
                     style: GoogleFonts.poppins(
                       fontSize: 9,
                       color: AppColors.textSecondary,
@@ -478,7 +479,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'Meja ${order['tableNumber'] ?? '-'}',
+                  'Table ${order['tableNumber'] ?? '-'}',
                   style: GoogleFonts.poppins(
                     fontSize: 10,
                     color: AppColors.textSecondary,
@@ -514,7 +515,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Detail Pesanan',
+                'Order Details',
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -525,7 +526,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             const SizedBox(height: 13),
             if (items.isEmpty)
               Text(
-                'Detail produk tidak tersedia.',
+                'Product details are unavailable.',
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   color: AppColors.textSecondary,
@@ -538,14 +539,14 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Metode Pembayaran',
+                  'Payment Method',
                   style: GoogleFonts.poppins(
                     fontSize: 10,
                     color: AppColors.textSecondary,
                   ),
                 ),
                 Text(
-                  paymentMethod == 'cash' ? 'Tunai' : 'QRIS',
+                  paymentMethod == 'cash' ? 'Cash' : 'QRIS',
                   style: GoogleFonts.poppins(
                     fontSize: 10,
                     fontWeight: FontWeight.w600,
@@ -559,7 +560,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Total Pembayaran',
+                  'Total Payment',
                   style: GoogleFonts.poppins(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -580,7 +581,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             Align(
               alignment: Alignment.centerLeft,
               child: Text(
-                'Proses Pesanan',
+                'Order Progress',
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w700,
@@ -631,7 +632,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             ),
             const SizedBox(height: 15),
             Text(
-              'Belum Ada Pesanan',
+              'No Orders Yet',
               style: GoogleFonts.poppins(
                 fontSize: 15,
                 fontWeight: FontWeight.w700,
@@ -640,7 +641,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
             ),
             const SizedBox(height: 6),
             Text(
-              'Pesanan yang kamu buat akan muncul di halaman ini.',
+              'Your orders will appear on this page.',
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 fontSize: 11,
@@ -663,7 +664,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          'Pesanan Saya',
+          'My Orders',
           style: GoogleFonts.poppins(
             fontSize: 16,
             fontWeight: FontWeight.w700,
@@ -716,7 +717,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
                         const SizedBox(height: 12),
                         TextButton(
                           onPressed: _refreshOrders,
-                          child: const Text('Coba Lagi'),
+                          child: const Text('Try Again'),
                         ),
                       ],
                     ),
@@ -736,7 +737,7 @@ class _CustomerOrderPageState extends State<CustomerOrderPage> {
                         ),
                         children: [
                           Text(
-                            'Pantau perkembangan pesanan kamu di sini.',
+                            'Track your order progress here.',
                             style: GoogleFonts.poppins(
                               fontSize: 11,
                               color: AppColors.textSecondary,

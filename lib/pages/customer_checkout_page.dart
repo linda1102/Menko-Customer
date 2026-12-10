@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -104,7 +105,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
     if (_isSubmitting) return;
 
     if (_cart.items.isEmpty) {
-      _showMessage('Keranjang masih kosong.');
+      _showMessage('Your cart is empty.');
       return;
     }
 
@@ -139,22 +140,22 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
       final data = response['data'];
 
       if (data is! Map) {
-        throw Exception('Data pesanan tidak valid.');
+        throw Exception('Invalid order data.');
       }
 
       final orderId = int.tryParse(data['id'].toString());
 
       if (orderId == null) {
-        throw Exception('ID pesanan tidak ditemukan.');
+        throw Exception('Order ID not found.');
       }
 
       final orderCode = data['orderCode']?.toString() ?? '';
 
       if (orderCode.isEmpty || orderCode == 'null') {
-        throw Exception('Kode pesanan tidak ditemukan.');
+        throw Exception('Order code not found.');
       }
 
-      // Simpan kode agar pesanan tetap muncul di halaman Pesanan.
+      // Save the order code so the order remains visible on the Orders page.
       await CustomerOrderService.saveOrderCode(orderCode);
 
       if (_paymentMethod == 'cash') {
@@ -195,19 +196,19 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
     final data = response['data'];
 
     if (data is! Map) {
-      throw Exception('Data pembayaran tidak valid.');
+      throw Exception('Invalid payment data.');
     }
 
     final redirectUrl = data['redirectUrl']?.toString();
 
     if (redirectUrl == null || redirectUrl.isEmpty) {
-      throw Exception('URL pembayaran Midtrans tidak ditemukan.');
+      throw Exception('Midtrans payment URL not found.');
     }
 
     final uri = Uri.tryParse(redirectUrl);
 
     if (uri == null || uri.scheme != 'https') {
-      throw Exception('URL pembayaran tidak valid.');
+      throw Exception('Invalid payment URL.');
     }
 
     final launched = await launchUrl(
@@ -217,7 +218,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
 
     if (!launched) {
       throw Exception(
-        'Halaman pembayaran gagal dibuka. Silakan coba lagi.',
+        'Unable to open the payment page. Please try again.',
       );
     }
 
@@ -252,7 +253,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                   ),
                   const SizedBox(height: 14),
                   Text(
-                    'Menunggu Pembayaran',
+                    'Payment Pending',
                     style: GoogleFonts.poppins(
                       fontSize: 16,
                       fontWeight: FontWeight.w700,
@@ -261,7 +262,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'Selesaikan pembayaran melalui halaman Midtrans. Setelah itu, cek status pembayaran di sini atau pantau melalui halaman Pesanan.',
+                    'Complete your payment through the Midtrans page. After that, check your payment status here or track your order on the Orders page.',
                     textAlign: TextAlign.center,
                     style: GoogleFonts.poppins(
                       fontSize: 11,
@@ -280,7 +281,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                     child: Column(
                       children: [
                         Text(
-                          'Kode Pesanan',
+                          'Order Code',
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             color: AppColors.textSecondary,
@@ -297,7 +298,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          'Meja $_tableNumber',
+                          'Table $_tableNumber',
                           style: GoogleFonts.poppins(
                             fontSize: 11,
                             fontWeight: FontWeight.w600,
@@ -305,7 +306,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                         ),
                         const SizedBox(height: 5),
                         Text(
-                          'Status: Menunggu pembayaran',
+                          'Status: Awaiting payment',
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             color: AppColors.textSecondary,
@@ -337,7 +338,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
 
                                 if (data is! Map) {
                                   throw Exception(
-                                    'Data status pesanan tidak valid.',
+                                    'Invalid order status data.',
                                   );
                                 }
 
@@ -366,7 +367,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                                   });
 
                                   _showMessage(
-                                    'Pembayaran belum terkonfirmasi. Silakan tunggu sebentar lalu cek kembali.',
+                                    'Payment has not been confirmed yet. Please wait a moment and check again.',
                                   );
                                 }
                               } catch (e) {
@@ -403,7 +404,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                               ),
                             )
                           : Text(
-                              'Cek Status Pembayaran',
+                              'Check Payment Status',
                               style: GoogleFonts.poppins(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w600,
@@ -419,7 +420,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                             _openOrderPage(navigator);
                           },
                     child: Text(
-                      'Lihat Pesanan',
+                      'View Orders',
                       style: GoogleFonts.poppins(
                         fontSize: 11,
                         color: AppColors.primary,
@@ -432,7 +433,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                         ? null
                         : () => Navigator.pop(dialogContext),
                     child: Text(
-                      'Tutup',
+                      'Close',
                       style: GoogleFonts.poppins(
                         fontSize: 11,
                         color: AppColors.textSecondary,
@@ -470,7 +471,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               ),
               const SizedBox(height: 14),
               Text(
-                'Pembayaran Berhasil!',
+                'Payment Successful!',
                 style: GoogleFonts.poppins(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -479,7 +480,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Pembayaran pesanan kamu sudah terkonfirmasi. Kamu bisa melihat proses pesanan di halaman Pesanan.',
+                'Your order payment has been confirmed. You can track your order progress on the Orders page.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
                   fontSize: 11,
@@ -489,7 +490,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               ),
               const SizedBox(height: 15),
               Text(
-                'Kode Pesanan',
+                'Order Code',
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   color: AppColors.textSecondary,
@@ -521,7 +522,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                     ),
                   ),
                   child: Text(
-                    'Lihat Proses Pesanan',
+                    'Track Order',
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -558,7 +559,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               ),
               const SizedBox(height: 14),
               Text(
-                'Pesanan Berhasil!',
+                'Order Placed Successfully!',
                 style: GoogleFonts.poppins(
                   fontSize: 16,
                   fontWeight: FontWeight.w700,
@@ -567,7 +568,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               ),
               const SizedBox(height: 8),
               Text(
-                'Pesanan kamu berhasil dikirim. Silakan lakukan pembayaran langsung ke kasir. Kamu tetap bisa memantau proses pesanan melalui halaman Pesanan.',
+                'Your order has been submitted. Please pay directly at the cashier. You can also track your order progress on the Orders page.',
                 textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
                   fontSize: 11,
@@ -577,7 +578,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               ),
               const SizedBox(height: 15),
               Text(
-                'Kode Pesanan',
+                'Order Code',
                 style: GoogleFonts.poppins(
                   fontSize: 10,
                   color: AppColors.textSecondary,
@@ -609,7 +610,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                     ),
                   ),
                   child: Text(
-                    'Lihat Pesanan',
+                    'View Orders',
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
@@ -737,7 +738,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  item['name']?.toString() ?? 'Menu',
+                  item['name']?.toString() ?? 'Menu Item',
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: GoogleFonts.poppins(
@@ -756,7 +757,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                 ),
                 if (variant.isNotEmpty)
                   Text(
-                    'Varian: ${variant == 'cold' ? 'Dingin' : variant == 'hot' ? 'Panas' : variant}',
+                    'Variant: ${variant == 'cold' ? 'Cold' : variant == 'hot' ? 'Hot' : variant}',
                     style: GoogleFonts.poppins(
                       fontSize: 10,
                       color: AppColors.textSecondary,
@@ -764,7 +765,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                   ),
                 if (note.isNotEmpty)
                   Text(
-                    'Catatan: $note',
+                    'Note: $note',
                     style: GoogleFonts.poppins(
                       fontSize: 10,
                       color: AppColors.textSecondary,
@@ -822,7 +823,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                _sectionTitle('Informasi Pesanan'),
+                _sectionTitle('Order Information'),
                 const SizedBox(height: 12),
                 Container(
                   padding: const EdgeInsets.all(16),
@@ -843,14 +844,14 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'Nomor Meja',
+                              'Table Number',
                               style: GoogleFonts.poppins(
                                 fontSize: 11,
                                 color: AppColors.textSecondary,
                               ),
                             ),
                             Text(
-                              'Meja $_tableNumber',
+                              'Table $_tableNumber',
                               style: GoogleFonts.poppins(
                                 fontSize: 14,
                                 fontWeight: FontWeight.w700,
@@ -859,7 +860,7 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                             ),
                             if (TableService.tableNumber.trim().isEmpty)
                               Text(
-                                'Nomor meja sementara untuk pengujian',
+                                'Temporary table number for testing',
                                 style: GoogleFonts.poppins(
                                   fontSize: 9,
                                   color: AppColors.textSecondary,
@@ -877,11 +878,11 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                   ),
                 ),
                 const SizedBox(height: 26),
-                _sectionTitle('Ringkasan Pesanan'),
+                _sectionTitle('Order Summary'),
                 const SizedBox(height: 12),
                 if (items.isEmpty)
                   Text(
-                    'Keranjang kamu masih kosong.',
+                    'Your cart is empty.',
                     style: GoogleFonts.poppins(
                       fontSize: 12,
                       color: AppColors.textSecondary,
@@ -893,19 +894,19 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                   color: AppColors.border,
                   height: 25,
                 ),
-                _sectionTitle('Metode Pembayaran'),
+                _sectionTitle('Payment Method'),
                 const SizedBox(height: 12),
                 _buildPaymentOption(
                   value: 'qris',
                   title: 'QRIS',
-                  subtitle: 'Bayar melalui halaman Midtrans',
+                  subtitle: 'Pay through the Midtrans page',
                   icon: Icons.qr_code_2_rounded,
                 ),
                 const SizedBox(height: 10),
                 _buildPaymentOption(
                   value: 'cash',
-                  title: 'Tunai',
-                  subtitle: 'Bayar langsung ke kasir',
+                  title: 'Cash',
+                  subtitle: 'Pay directly at the cashier',
                   icon: Icons.payments_outlined,
                 ),
                 const SizedBox(height: 10),
@@ -927,8 +928,8 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                       Expanded(
                         child: Text(
                           _paymentMethod == 'qris'
-                              ? 'Selesaikan pembayaran melalui halaman Midtrans. Status pesanan akan diperbarui setelah pembayaran terkonfirmasi.'
-                              : 'Silakan lakukan pembayaran langsung kepada kasir.',
+                              ? 'Complete your payment through the Midtrans page. Your order status will be updated once the payment is confirmed.'
+                              : 'Please make your payment directly to the cashier.',
                           style: GoogleFonts.poppins(
                             fontSize: 10,
                             color: AppColors.textSecondary,
@@ -939,13 +940,13 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                   ),
                 ),
                 const SizedBox(height: 25),
-                _sectionTitle('Total Pembayaran'),
+                _sectionTitle('Payment Details'),
                 const SizedBox(height: 12),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      'Total Pesanan',
+                      'Order Total',
                       style: GoogleFonts.poppins(
                         fontSize: 12,
                         color: AppColors.textSecondary,
@@ -990,8 +991,8 @@ class _CustomerCheckoutPageState extends State<CustomerCheckoutPage> {
                         : Text(
                             _pendingQrisOrderId != null &&
                                     _paymentMethod == 'qris'
-                                ? 'Lanjutkan Pembayaran QRIS'
-                                : 'Buat Pesanan',
+                                ? 'Continue QRIS Payment'
+                                : 'Place Order',
                             style: GoogleFonts.poppins(
                               fontSize: 13,
                               fontWeight: FontWeight.w700,

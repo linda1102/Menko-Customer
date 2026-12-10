@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 import '../config/app_colors.dart';
@@ -24,10 +25,10 @@ class CustomerBottomNav extends StatelessWidget {
   ];
 
   static const List<String> labels = [
-    'Beranda',
+    'Home',
     'Menu',
-    'Keranjang',
-    'Pesanan',
+    'Cart',
+    'Orders',
   ];
 
   void _navigate(BuildContext context, int index) {

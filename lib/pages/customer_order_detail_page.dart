@@ -79,13 +79,13 @@ class _CustomerProductDetailPageState
   void _addToCart() {
     if (_isDrink && _variant == null) {
       _showMessage(
-        'Silakan pilih varian minuman terlebih dahulu.',
+        'Please select a drink variant first.',
       );
       return;
     }
 
     if (_stock <= 0 || _quantity > _stock) {
-      _showMessage('Stok produk tidak mencukupi.');
+      _showMessage('Insufficient product stock.');
       return;
     }
 
@@ -98,7 +98,7 @@ class _CustomerProductDetailPageState
 
     if (!success) {
       _showMessage(
-        'Produk ini sudah ada di keranjang dengan varian atau catatan berbeda. Selesaikan pesanan produk tersebut terlebih dahulu.',
+        'This product is already in your cart with a different variant or note. Please complete that item first.',
       );
       return;
     }
@@ -192,7 +192,7 @@ class _CustomerProductDetailPageState
           ),
         ),
         title: Text(
-          'Detail Produk',
+          'Product Details',
           style: GoogleFonts.poppins(
             color: AppColors.textPrimary,
             fontSize: 16,
@@ -251,7 +251,7 @@ class _CustomerProductDetailPageState
             ),
             const SizedBox(height: 22),
             Text(
-              'Deskripsi',
+              'Description',
               style: GoogleFonts.poppins(
                 color: AppColors.textPrimary,
                 fontSize: 14,
@@ -261,7 +261,7 @@ class _CustomerProductDetailPageState
             const SizedBox(height: 8),
             Text(
               description.isEmpty
-                  ? 'Belum ada deskripsi produk.'
+                  ? 'No product description available.'
                   : description,
               style: GoogleFonts.poppins(
                 color: AppColors.textSecondary,
@@ -272,7 +272,7 @@ class _CustomerProductDetailPageState
             if (_isDrink) ...[
               const SizedBox(height: 25),
               Text(
-                'Pilih Varian',
+                'Select Variant',
                 style: GoogleFonts.poppins(
                   color: AppColors.textPrimary,
                   fontSize: 14,
@@ -282,15 +282,15 @@ class _CustomerProductDetailPageState
               const SizedBox(height: 10),
               Row(
                 children: [
-                  _buildVariantOption('cold', 'Dingin'),
+                  _buildVariantOption('cold', 'Cold'),
                   const SizedBox(width: 10),
-                  _buildVariantOption('hot', 'Panas'),
+                  _buildVariantOption('hot', 'Hot'),
                 ],
               ),
             ],
             const SizedBox(height: 22),
             Text(
-              'Catatan Pesanan',
+              'Order Notes',
               style: GoogleFonts.poppins(
                 color: AppColors.textPrimary,
                 fontSize: 14,
@@ -307,7 +307,7 @@ class _CustomerProductDetailPageState
                 color: AppColors.textPrimary,
               ),
               decoration: InputDecoration(
-                hintText: 'Contoh: Es sedikit, tanpa gula...',
+                hintText: 'Example: Less ice, no sugar...',
                 hintStyle: GoogleFonts.poppins(
                   fontSize: 11,
                   color: AppColors.textSecondary,
@@ -343,7 +343,7 @@ class _CustomerProductDetailPageState
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  'Jumlah Pesanan',
+                  'Quantity',
                   style: GoogleFonts.poppins(
                     color: AppColors.textPrimary,
                     fontSize: 13,
@@ -421,7 +421,7 @@ class _CustomerProductDetailPageState
                 ),
               ),
               child: Text(
-                'Tambah ke Keranjang',
+                'Add to Cart',
                 style: GoogleFonts.poppins(
                   fontSize: 13,
                   fontWeight: FontWeight.w600,

@@ -260,7 +260,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
               ),
               const SizedBox(width: 6),
               Text(
-                'Meja 01',
+                'Table 01',
                 style: GoogleFonts.poppins(
                   color: AppColors.textPrimary,
                   fontSize: 11,
@@ -276,41 +276,41 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
 
   // PROMO BANNER
   Widget _buildBanner() {
-  return Container(
-    width: double.infinity,
-    height: 155,
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(20),
-      boxShadow: [
-        BoxShadow(
-          color: Colors.black.withOpacity(0.06),
-          blurRadius: 12,
-          offset: const Offset(0, 4),
-        ),
-      ],
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(20),
-      child: Image.asset(
-        'assets/images/benner.png',
-        width: double.infinity,
-        height: 155,
-        fit: BoxFit.fill,
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            color: AppColors.backgroundSoft,
-            alignment: Alignment.center,
-            child: const Icon(
-              Icons.image_not_supported_outlined,
-              color: AppColors.textSecondary,
-              size: 35,
-            ),
-          );
-        },
+    return Container(
+      width: double.infinity,
+      height: 155,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.06),
+            blurRadius: 12,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
-    ),
-  );
-}
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(20),
+        child: Image.asset(
+          'assets/images/benner.png',
+          width: double.infinity,
+          height: 155,
+          fit: BoxFit.fill,
+          errorBuilder: (context, error, stackTrace) {
+            return Container(
+              color: AppColors.backgroundSoft,
+              alignment: Alignment.center,
+              child: const Icon(
+                Icons.image_not_supported_outlined,
+                color: AppColors.textSecondary,
+                size: 35,
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
 
   // SEARCH
   Widget _buildSearch() {
@@ -338,7 +338,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
           fontSize: 12,
         ),
         decoration: InputDecoration(
-          hintText: 'Cari menu favoritmu...',
+          hintText: 'Search your favorite menu...',
           hintStyle: GoogleFonts.poppins(
             color: AppColors.textSecondary,
             fontSize: 12,
@@ -391,7 +391,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _sectionHeading('Kategori Menu'),
+        _sectionHeading('Categories'),
         const SizedBox(height: 13),
         SizedBox(
           height: 39,
@@ -399,7 +399,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
             scrollDirection: Axis.horizontal,
             children: [
               _categoryItem(
-                name: 'Semua',
+                name: 'All',
                 categoryId: null,
               ),
               ..._categories.map((category) {
@@ -463,9 +463,9 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _sectionHeading('Rekomendasi Menu'),
+        _sectionHeading('Recommended for You'),
         Text(
-          '${_filteredProducts.length} menu',
+          '${_filteredProducts.length} items',
           style: GoogleFonts.poppins(
             color: AppColors.textSecondary,
             fontSize: 11,
@@ -510,7 +510,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
               ),
               const SizedBox(height: 13),
               Text(
-                'Menu tidak ditemukan',
+                'No menu items found',
                 style: GoogleFonts.poppins(
                   color: AppColors.textPrimary,
                   fontSize: 13,
@@ -519,7 +519,8 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
               ),
               const SizedBox(height: 4),
               Text(
-                'Coba cari menu lainnya.',
+                'Try searching for another menu item.',
+                textAlign: TextAlign.center,
                 style: GoogleFonts.poppins(
                   color: AppColors.textSecondary,
                   fontSize: 11,
@@ -702,7 +703,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          '${cart.totalItems} item di keranjang',
+                          '${cart.totalItems} items in cart',
                           style: GoogleFonts.poppins(
                             color: Colors.white,
                             fontSize: 11,
@@ -722,7 +723,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                   ),
                   const SizedBox(width: 8),
                   Text(
-                    'Lihat',
+                    'View Cart',
                     style: GoogleFonts.poppins(
                       color: Colors.white,
                       fontSize: 11,
@@ -767,7 +768,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
             ),
             const SizedBox(height: 15),
             Text(
-              'Gagal Mengambil Data',
+              'Failed to Load Data',
               style: GoogleFonts.poppins(
                 color: AppColors.textPrimary,
                 fontSize: 16,
@@ -776,7 +777,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
             ),
             const SizedBox(height: 8),
             Text(
-              _errorMessage ?? 'Terjadi kesalahan',
+              _errorMessage ?? 'Something went wrong.',
               textAlign: TextAlign.center,
               style: GoogleFonts.poppins(
                 color: AppColors.textSecondary,
@@ -799,7 +800,7 @@ class _CustomerHomePageState extends State<CustomerHomePage> {
                 ),
               ),
               child: Text(
-                'Coba Lagi',
+                'Try Again',
                 style: GoogleFonts.poppins(
                   fontSize: 12,
                   fontWeight: FontWeight.w600,
